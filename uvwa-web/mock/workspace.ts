@@ -1,4 +1,3 @@
-
 let workspaces = [
   {
     id: '1',
@@ -12,10 +11,28 @@ let workspaces = [
     description: '用于开发测试的工作空间',
     selected: false,
   },
+  {
+    id: '601202600083195493',
+    name: '红划办1',
+    description: '修改描述1',
+    selected: true,
+  },
+  {
+    id: '601202686401971813',
+    name: '开发环境',
+    description: '开发环境描述',
+    selected: false,
+  },
+  {
+    id: '601203269276010085',
+    name: '测试环境',
+    description: '测试环境描述。',
+    selected: false,
+  },
 ];
 
 export default {
-  'GET /api/uvwa/workspaces': (req: any, res: any) => {
+  'GET /uvwa/api/workspaces': (req: any, res: any) => {
     res.json({
       code: 200,
       data: workspaces,
@@ -23,7 +40,7 @@ export default {
     });
   },
 
-  'POST /api/uvwa/workspaces': (req: any, res: any) => {
+  'POST /uvwa/api/workspaces': (req: any, res: any) => {
     const { name, description } = req.body;
     const newWorkspace = {
       id: String(workspaces.length + 1),
@@ -39,7 +56,7 @@ export default {
     });
   },
 
-  'PUT /api/uvwa/workspaces/:workspaceId/current': (req: any, res: any) => {
+  'PUT /uvwa/api/workspaces/:workspaceId/current': (req: any, res: any) => {
     const { workspaceId } = req.params;
     const workspace = workspaces.find((w) => w.id === workspaceId);
     if (workspace) {

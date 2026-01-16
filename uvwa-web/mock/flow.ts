@@ -1,6 +1,6 @@
 export default {
   // 获取工作流列表
-  'GET /api/flows': (req: any, res: any) => {
+  'GET /uvwa/api/flows': (req: any, res: any) => {
     res.json({
       code: 200,
       msg: '',
@@ -47,7 +47,7 @@ export default {
   },
 
   // 获取工作流目录树
-  'GET /api/flows/folders': (req: any, res: any) => {
+  'GET /uvwa/api/folders': (req: any, res: any) => {
     res.json({
       code: 200,
       msg: '',
@@ -73,7 +73,7 @@ export default {
   },
 
   // 重命名工作流目录（mock）
-  'PUT /api/flows/folders': (req: any, res: any) => {
+  'PUT /uvwa/api/folders': (req: any, res: any) => {
     const { id, name } = req.body || {};
     if (!id || !name) {
       res.status(400).json({ code: 400, msg: '参数错误', data: null });
@@ -83,7 +83,7 @@ export default {
   },
 
   // 新建工作流目录（mock）
-  'POST /api/flows/folders': (req: any, res: any) => {
+  'POST /uvwa/api/folders': (req: any, res: any) => {
     const { parentId, name } = req.body || {};
     if (!name) {
       res.status(400).json({ code: 400, msg: '名称不能为空', data: null });
@@ -99,7 +99,7 @@ export default {
   },
 
   // 删除工作流目录（mock）
-  'DELETE /api/flows/folders': (req: any, res: any) => {
+  'DELETE /uvwa/api/folders': (req: any, res: any) => {
     const id = (req.query && req.query.id) || (req.body && req.body.id);
     if (!id) {
       res.status(400).json({ code: 400, msg: '缺少目录ID', data: null });
@@ -110,7 +110,7 @@ export default {
   },
 
   // 移动工作流目录（mock）
-  'PUT /api/flows/folders/move': (req: any, res: any) => {
+  'PUT /uvwa/api/folders/move': (req: any, res: any) => {
     const { id, parentId, index } = req.body || {};
     if (!id) {
       res.status(400).json({ code: 400, msg: '缺少目录ID', data: null });
@@ -121,7 +121,7 @@ export default {
   },
 
   // 获取工作流详情
-  'GET /api/flows/detail': (req: any, res: any) => {
+  'GET /uvwa/api/detail': (req: any, res: any) => {
     const { id } = req.query;
 
     const flows: any = {
@@ -265,7 +265,7 @@ export default {
   },
 
   // 创建新工作流
-  'POST /api/flows': (req: any, res: any) => {
+  'POST /uvwa/api/flows': (req: any, res: any) => {
     const { name, description } = req.body;
     const newFlow = {
       id: `flow_${Date.now()}`,
@@ -285,7 +285,7 @@ export default {
   },
 
   // 更新工作流标签
-  'PUT /api/flows/tags': (req: any, res: any) => {
+  'PUT /uvwa/api/tags': (req: any, res: any) => {
     const { id, tags } = req.body;
 
     console.log('Mock API called - Update app tags:', { id, tags });
@@ -347,8 +347,8 @@ export default {
   },
 
   // 更新工作流
-  'PUT /api/flows': (req: any, res: any) => {
-    const { id, name, description, nodes, edges } = req.body;
+  'PUT /uvwa/api/flows': (req: any, res: any) => {
+    const { id, name, description, nodes } = req.body;
 
     const updatedFlow = {
       id: id,
@@ -368,7 +368,7 @@ export default {
   },
 
   // 删除工作流
-  'DELETE /api/flows': (req: any, res: any) => {
+  'DELETE /uvwa/api/flows': (req: any, res: any) => {
     const { id } = req.query;
 
     res.json({
@@ -379,7 +379,7 @@ export default {
   },
 
   // 复制工作流
-  'POST /api/flows/duplicate': (req: any, res: any) => {
+  'POST /uvwa/api/duplicate': (req: any, res: any) => {
     const { id, name } = req.body;
 
     const duplicatedFlow = {
@@ -400,7 +400,7 @@ export default {
   },
 
   // 获取标签列表
-  'GET /api/flows/tags': {
+  'GET /uvwa/api/tags': {
     code: 200,
     msg: '',
     data: [

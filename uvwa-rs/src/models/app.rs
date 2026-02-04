@@ -1,8 +1,8 @@
-use crate::web::ts_str::to_number;
-use crate::web::ts_str::vec_to_number;
 use crate::business::app::app_dao::{App, AppVersion};
 use crate::utils::id::Id;
+use crate::web::ts_str::to_number;
 use crate::web::ts_str::to_str;
+use crate::web::ts_str::vec_to_number;
 use crate::web::ts_str::vec_to_str;
 use serde::{Deserialize, Serialize};
 use serde_json;
@@ -46,7 +46,6 @@ pub struct AppUpdateReq {
 pub struct AppSpecUpdateReq {
     pub spec: String,
 }
-
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]

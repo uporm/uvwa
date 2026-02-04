@@ -1,11 +1,10 @@
-use tracing::info;
 use crate::core::subscription::WorkspaceSubscription;
+use tracing::info;
 
 pub struct WorkspaceConsumer;
 
 impl WorkspaceConsumer {
     pub async fn start_dispatching(tenant_id: u64, workspace_id: u64) -> anyhow::Result<()> {
-
         // 获取所有已注册的订阅
         let subscriptions = inventory::iter::<&dyn WorkspaceSubscription>;
         for sub in subscriptions {

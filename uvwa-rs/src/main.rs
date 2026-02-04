@@ -8,11 +8,11 @@ use uorm::udbc::mysql::pool::MysqlDriver;
 
 mod business;
 mod config;
+mod core;
 mod models;
 mod routes;
 mod utils;
 mod web;
-mod core;
 
 mapper_assets!["resources/mappers"];
 // 初始化翻译文件

@@ -1,4 +1,4 @@
-use uorm::{sql, Param};
+use uorm::{Param, sql};
 
 #[derive(Param)]
 pub struct Workspace {

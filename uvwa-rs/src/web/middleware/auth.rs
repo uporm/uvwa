@@ -1,4 +1,5 @@
 use crate::business::cache::workspace_cache;
+use crate::core::code::Code;
 use crate::models::context::Context;
 use crate::web::r::R;
 use axum::extract::Request;
@@ -6,7 +7,6 @@ use axum::http::HeaderMap;
 use axum::middleware::Next;
 use axum::response::{IntoResponse, Response};
 use rust_i18n::t;
-use crate::core::code::Code;
 
 /// 认证中间件：从 header 中提取租户 ID、用户 ID、工作空间 ID
 pub async fn handle_auth(mut req: Request, next: Next) -> Response {
@@ -18,11 +18,11 @@ pub async fn handle_auth(mut req: Request, next: Next) -> Response {
     }
 
     let context = context.unwrap();
-    
+
     // 检查是否为 workspace 模块的请求
     let path = req.uri().path();
-    let is_workspace_request = path.starts_with("/uvwa/api/workspaces");
-    
+    let is_workspace_request = path.starts_with("/uvwa/engine/workspaces");
+
     // 如果不是 workspace 请求且 workspace_id 为 0，返回错误
     if !is_workspace_request && context.workspace_id == 0 {
         return workspace_not_selected_error().into_response();

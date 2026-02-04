@@ -24,20 +24,12 @@ impl TagDao {
     }
 
     #[sql("delete")]
-    pub async fn delete(
-        tenant_id: u64,
-        workspace_id: u64,
-        id: u64,
-    ) -> uorm::Result<()> {
+    pub async fn delete(tenant_id: u64, workspace_id: u64, id: u64) -> uorm::Result<()> {
         exec!()
     }
 
     #[sql("get")]
-    pub async fn get(
-        tenant_id: u64,
-        workspace_id: u64,
-        id: u64,
-    ) -> uorm::Result<Option<Tag>> {
+    pub async fn get(tenant_id: u64, workspace_id: u64, id: u64) -> uorm::Result<Option<Tag>> {
         exec!()
     }
 

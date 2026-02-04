@@ -30,8 +30,7 @@ export type VariableKind =
   | 'FILE_IMAGE'
   | 'FILE_VIDEO'
   | 'FILE_AUDIO'
-  | 'FILE_DOC'
-  | 'FILE_OTHER'
+  | 'FILE_DOCUMENT'
   | 'ARRAY'
   | 'ARRAY_STRING'
   | 'ARRAY_INTEGER'
@@ -42,9 +41,7 @@ export type VariableKind =
   | 'ARRAY_FILE_IMAGE'
   | 'ARRAY_FILE_VIDEO'
   | 'ARRAY_FILE_AUDIO'
-  | 'ARRAY_FILE_DOC'
-  | 'ARRAY_FILE_OTHER';
-
+  | 'ARRAY_FILE_DOCUMENT';
 /**
  * 变量树形节点接口
  */

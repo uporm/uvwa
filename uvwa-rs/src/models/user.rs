@@ -1,8 +1,8 @@
 use crate::business::user::user_dao::User;
+use crate::utils::id::Id;
 use crate::web::ts_str::to_str;
 use serde::{Deserialize, Serialize};
 use validator::Validate;
-use crate::utils::id::Id;
 
 #[derive(Deserialize, Validate)]
 #[serde(rename_all = "camelCase")]

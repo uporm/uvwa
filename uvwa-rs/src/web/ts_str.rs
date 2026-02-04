@@ -11,7 +11,6 @@ where
     s.serialize_str(&x.to_string())
 }
 
-
 pub fn vec_to_str<T, S>(x: &Vec<T>, s: S) -> Result<S::Ok, S::Error>
 where
     T: Display,
@@ -48,7 +47,6 @@ where
         Some(s) => s.parse::<T>().map(Some).map_err(serde::de::Error::custom),
     }
 }
-
 
 pub fn vec_to_number<'de, T, D>(d: D) -> Result<Vec<T>, D::Error>
 where

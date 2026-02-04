@@ -10,15 +10,15 @@ use axum::routing::{delete, get, post, put};
 
 pub fn router() -> Router {
     // 公开路由
-    let public_routes = Router::new().nest("/uvwa/api", public_user_routes());
+    let public_routes = Router::new().nest("/uvwa/engine", public_user_routes());
 
     // 受保护路由
     let protected_routes = Router::new()
-        .nest("/uvwa/api", user_routes())
-        .nest("/uvwa/api", workspace_routes())
-        .nest("/uvwa/api", folder_routes())
-        .nest("/uvwa/api", tag_routes())
-        .nest("/uvwa/api", app_routes())
+        .nest("/uvwa/engine", user_routes())
+        .nest("/uvwa/engine", workspace_routes())
+        .nest("/uvwa/engine", folder_routes())
+        .nest("/uvwa/engine", tag_routes())
+        .nest("/uvwa/engine", app_routes())
         .layer(middleware::from_fn(handle_auth));
 
     Router::new().merge(public_routes).merge(protected_routes)
@@ -54,26 +54,11 @@ fn workspace_routes() -> Router {
 // Folder routes
 fn folder_routes() -> Router {
     Router::new()
-        .route(
-            "/folders",
-            get(folder_handler::get_folder_tree),
-        )
-        .route(
-            "/folders",
-            post(folder_handler::create_folder),
-        )
-        .route(
-            "/folders/{id}",
-            put(folder_handler::update_folder),
-        )
-        .route(
-            "/folders/{id}",
-            delete(folder_handler::delete_folder),
-        )
-        .route(
-            "/folders/{id}/move",
-            put(folder_handler::move_folder),
-        )
+        .route("/folders", get(folder_handler::get_folder_tree))
+        .route("/folders", post(folder_handler::create_folder))
+        .route("/folders/{id}", put(folder_handler::update_folder))
+        .route("/folders/{id}", delete(folder_handler::delete_folder))
+        .route("/folders/{id}/move", put(folder_handler::move_folder))
 }
 
 // Tag routes

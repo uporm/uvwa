@@ -62,8 +62,7 @@ export const VARIABLE_TYPE_RULES_MAP = {
   FILE_IMAGE: ['required'],
   FILE_VIDEO: ['required'],
   FILE_AUDIO: ['required'],
-  FILE_DOC: ['required'],
-  FILE_OTHER: ['required'],
+  FILE_DOCUMENT: ['required'],
   ARRAY: ['required', 'size', 'enum'],
   ARRAY_STRING: ['required', 'size', 'enum'],
   ARRAY_INTEGER: ['required', 'size', 'enum'],
@@ -74,8 +73,7 @@ export const VARIABLE_TYPE_RULES_MAP = {
   ARRAY_FILE_IMAGE: ['required', 'size', 'enum'],
   ARRAY_FILE_VIDEO: ['required', 'size', 'enum'],
   ARRAY_FILE_AUDIO: ['required', 'size', 'enum'],
-  ARRAY_FILE_DOC: ['required', 'size', 'enum'],
-  ARRAY_FILE_OTHER: ['required', 'size', 'enum'],
+  ARRAY_FILE_DOCUMENT: ['required', 'size', 'enum'],
 };
 
 /**
@@ -92,11 +90,10 @@ export const VARIABLE_TYPES: VariableNode[] = [
     label: 'File',
     value: 'FILE',
     children: [
-      { label: 'Doc', value: 'FILE_DOC' },
+      { label: 'Document', value: 'FILE_DOCUMENT' },
       { label: 'Image', value: 'FILE_IMAGE' },
       { label: 'Video', value: 'FILE_VIDEO' },
       { label: 'Audio', value: 'FILE_AUDIO' },
-      { label: 'Other', value: 'FILE_OTHER' },
     ],
   },
   {
@@ -114,11 +111,10 @@ export const VARIABLE_TYPES: VariableNode[] = [
         label: 'File',
         value: 'FILE',
         children: [
-          { label: 'Doc', value: 'ARRAY_FILE_DOC' },
+          { label: 'Document', value: 'ARRAY_FILE_DOCUMENT' },
           { label: 'Image', value: 'ARRAY_FILE_IMAGE' },
           { label: 'Video', value: 'ARRAY_FILE_VIDEO' },
           { label: 'Audio', value: 'ARRAY_FILE_AUDIO' },
-          { label: 'Other', value: 'ARRAY_FILE_OTHER' },
         ],
       },
     ],
